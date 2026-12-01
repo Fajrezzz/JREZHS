@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>JREZHS V1</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:#f4f5fa;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px 20px;
+ background:linear-gradient(135deg,#171d35,#10111c);
+ border-bottom:1px solid #282d42;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#8b7cff}
+.sub{color:#9da3ba;font-size:12px;margin-top:6px}
+main{padding:18px;max-width:650px;margin:auto}
+.card{
+ background:#141827;border:1px solid #282e45;
+ border-radius:17px;padding:17px;margin-bottom:15px;
+}
+.card h3{margin:0 0 12px;font-size:16px}
+.muted{color:#969db3;font-size:12px;line-height:1.6}
+.stat{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.stat div{
+ background:#1c2235;border-radius:13px;padding:15px;
+}
+.stat b{font-size:22px;color:#9b8cff}
+button{
+ background:#7868f5;color:white;border:0;
+ padding:12px 16px;border-radius:10px;
+ font-weight:bold;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+input,select{
+ width:100%;margin:10px 0 15px;
+ accent-color:#8978ff;
+}
+input[type=number]{
+ background:#0d1120;color:white;border:1px solid #333b55;
+ border-radius:9px;padding:12px;
+}
+label{font-size:13px;color:#c5c9d8}
+.result{
+ background:#202744;padding:15px;border-radius:12px;
+ color:#b8adff;font-size:19px;font-weight:bold;
+ margin-top:12px;
+}
+nav{
+ display:flex;gap:8px;overflow:auto;padding:12px 18px;
+ background:#101421;position:sticky;top:0;z-index:5;
+}
+nav button{white-space:nowrap;padding:10px 13px;font-size:12px}
+nav button.active{background:#fff;color:#17152b}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#70778d;font-size:11px;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">JREZ<span>HS</span></div>
+ <div class="sub">ULTIMATE SENSITIVITY COMPANION • V1.0</div>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">Home</button>
+ <button onclick="showPage('drag',this)">Drag Assist</button>
+ <button onclick="showPage('calc',this)">Calculator</button>
+ <button onclick="showPage('training',this)">Training</button>
+ <button onclick="showPage('hud',this)">HUD Guide</button>
+ <button onclick="showPage('device',this)">Device</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="card">
+  <h3>Welcome to JREZHS</h3>
+  <p class="muted">Teman pengaturan sensitivitas dan latihan kontrol. Atur kenyamanan bermain dengan latihan yang konsisten.</p>
+  <div class="stat">
+   <div><b>V1.0</b><p class="muted">Application Version</p></div>
+   <div><b>6</b><p class="muted">Main Features</p></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Quick Access</h3>
+  <p class="muted">Atur sensitivitas, hitung rekomendasi, dan mulai latihan.</p>
+  <button onclick="showPage('drag',document.querySelectorAll('nav button')[1])">Mulai Pengaturan</button>
+ </div>
+ <div class="card">
+  <h3>Informasi</h3>
+  <p class="muted">JREZHS adalah aplikasi pendamping. Aplikasi ini tidak mengubah game, mengunci bidikan, atau menjamin headshot.</p>
+ </div>
+</section>
+
+<section id="drag" class="page">
+ <div class="card">
+  <h3>Drag Sensitivity Assistant</h3>
+  <p class="muted">Gunakan slider untuk mencari pengaturan yang nyaman. Ini titik awal untuk diuji, bukan jaminan hasil.</p>
+
+  <label>General Sensitivity: <b id="v1">90</b></label>
+  <input type="range" min="0" max="200" value="90" oninput="v1.textContent=this.value">
+
+  <label>Red Dot: <b id="v2">85</b></label>
+  <input type="range" min="0" max="200" value="85" oninput="v2.textContent=this.value">
+
+  <label>2x Scope: <b id="v3">80</b></label>
+  <input type="range" min="0" max="200" value="80" oninput="v3.textContent=this.value">
+
+  <label>4x Scope: <b id="v4">75</b></label>
+  <input type="range" min="0" max="200" value="75" oninput="v4.textContent=this.value">
+
+  <label>Sniper Scope: <b id="v5">50</b></label>
+  <input type="range" min="0" max="200" value="50" oninput="v5.textContent=this.value">
+
+  <label>Free Look: <b id="v6">70</b></label>
+  <input type="range" min="0" max="200" value="70" oninput="v6.textContent=this.value">
+
+  <button onclick="resetDrag()">Reset Pengaturan</button>
+ </div>
+</section>
+
+<section id="calc" class="page">
+ <div class="card">
+  <h3>Sensitivity Calculator</h3>
+  <p class="muted">Masukkan sensitivitas awal untuk mendapatkan variasi percobaan.</p>
+
+  <label>Sensitivitas awal</label>
+  <input id="base" type="number" min="0" max="200" value="90">
+
+  <label>Gaya kontrol</label>
+  <select id="style">
+   <option value="0.9">Kontrol stabil</option>
+   <option value="1">Seimbang</option>
+   <option value="1.1">Respons lebih cepat</option>
+  </select>
+
+  <button onclick="calculate()">Hitung Rekomendasi</button>
+  <div id="calcResult" class="result">Hasil akan muncul di sini</div>
+  <p class="muted">Uji hasil di training mode dan sesuaikan dengan kenyamananmu.</p>
+ </div>
+</section>
+
+<section id="training" class="page">
+ <div class="card">
+  <h3>Headshot Training</h3>
+  <p class="muted">Latihan kontrol tangan dan konsistensi bidikan tanpa mengubah mekanisme game.</p>
+  <div class="result" id="timer">00:00</div>
+  <p class="muted" id="trainingStatus">Tekan mulai untuk memulai sesi latihan 60 detik.</p>
+  <button id="startBtn" onclick="startTraining()">Mulai Latihan</button>
+  <button onclick="stopTraining()" style="background:#424b65">Stop</button>
+ </div>
+ <div class="card">
+  <h3>Checklist Latihan</h3>
+  <label><input type="checkbox"> Pemanasan kontrol jari</label><br><br>
+  <label><input type="checkbox"> Latihan tracking target</label><br><br>
+  <label><input type="checkbox"> Latihan drag secara terkontrol</label><br><br>
+  <label><input type="checkbox"> Evaluasi sensitivitas</label>
+ </div>
+</section>
+
+<section id="hud" class="page">
+ <div class="card">
+  <h3>HUD Guide</h3>
+  <p class="muted">Panduan menata tombol agar mudah dijangkau.</p>
+  <div class="result">HUD Tips</div>
+  <ul class="muted">
+   <li>Tempatkan tombol utama pada area jari yang nyaman.</li>
+   <li>Pastikan tombol tidak saling bertumpuk.</li>
+   <li>Gunakan ukuran tombol yang mudah disentuh.</li>
+   <li>Uji tata letak di mode latihan.</li>
+   <li>Ubah sedikit demi sedikit sampai nyaman.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="device" class="page">
+ <div class="card">
+  <h3>Device Profile</h3>
+  <p class="muted">Informasi perangkat yang terdeteksi oleh browser.</p>
+  <div id="deviceInfo" class="result">Memeriksa perangkat...</div>
+  <button onclick="detectDevice()">Refresh Informasi</button>
+ </div>
+</section>
+
+</main>
+
+<footer>JREZHS V1.0 • INDEPENDENT COMPANION APP</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+function resetDrag(){
+ const vals=[90,85,80,75,50,70];
+ document.querySelectorAll('#drag input[type=range]').forEach((el,i)=>{
+  el.value=vals[i];
+  document.getElementById('v'+(i+1)).textContent=vals[i];
+ });
+}
+
+function calculate(){
+ const base=Number(document.getElementById('base').value);
+ const factor=Number(document.getElementById('style').value);
+ const out=document.getElementById('calcResult');
+
+ if(!Number.isFinite(base)||base<0||base>200){
+  out.textContent='Masukkan angka antara 0 sampai 200.';
+  return;
+ }
+ const result=Math.round(base*factor);
+ out.textContent='Nilai percobaan: '+Math.min(200,result);
+}
+
+let trainingInterval=null;
+let remaining=60;
+
+function updateTimer(){
+ const m=String(Math.floor(remaining/60)).padStart(2,'0');
+ const s=String(remaining%60).padStart(2,'0');
+ document.getElementById('timer').textContent=m+':'+s;
+}
+
+function startTraining(){
+ if(trainingInterval)return;
+ if(remaining<=0)remaining=60;
+ document.getElementById('trainingStatus').textContent='Latihan berlangsung. Jaga gerakan tetap nyaman.';
+ trainingInterval=setInterval(()=>{
+  remaining--;
+  updateTimer();
+  if(remaining<=0){
+   stopTraining();
+   document.getElementById('trainingStatus').textContent='Sesi selesai. Istirahat sejenak dan evaluasi latihanmu.';
+  }
+ },1000);
+}
+
+function stopTraining(){
+ if(trainingInterval)clearInterval(trainingInterval);
+ trainingInterval=null;
+ if(remaining>0)document.getElementById('trainingStatus').textContent='Latihan dihentikan.';
+}
+
+function detectDevice(){
+ const ua=navigator.userAgent;
+ document.getElementById('deviceInfo').textContent=
+ 'Browser: '+ua+
+ '\nPlatform: '+navigator.platform+
+ '\nResolusi layar: '+screen.width+' × '+screen.height+
+ '\nPixel ratio: '+window.devicePixelRatio;
+}
+detectDevice();
+</script>
+
+</body>
+</html>
